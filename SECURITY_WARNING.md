@@ -3,7 +3,7 @@
 ## NEVER COMMIT WEBHOOK URLs OR API KEYS TO VERSION CONTROL
 
 ### Your Slack Webhook URL is SENSITIVE DATA
-The webhook URL (`https://hooks.slack.com/services/...`) is a SECRET that allows anyone who has it to post messages to your Slack channel. 
+The webhook URL is a SECRET that allows anyone who has it to post messages to your Slack channel. 
 
 **NEVER:**
 - ❌ Hardcode webhook URLs in Python scripts that get committed
@@ -55,7 +55,7 @@ if not webhook_url:
 #### Option 2: Local Config File (Never Commit)
 Create `config.env` (add to .gitignore):
 ```
-SLACK_WEBHOOK=https://hooks.slack.com/services/...
+SLACK_WEBHOOK=YOUR_WEBHOOK_URL_HERE
 ```
 
 Load in Python:

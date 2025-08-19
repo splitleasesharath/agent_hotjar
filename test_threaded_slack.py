@@ -356,7 +356,7 @@ def show_migration_path():
     print("""
 CURRENT SETUP (Webhook):
 ------------------------
-URL: https://hooks.slack.com/services/...
+URL: YOUR_WEBHOOK_URL_HERE
 Capability: Send messages only
 Response: 'ok' (no thread_ts)
 

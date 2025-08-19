@@ -48,9 +48,9 @@ class VideoDownloader:
                                 self._command_exists(r"C:\Users\eCommedations Inc\Loom Downloader\aria2c.exe")
         
         if self.aria2c_available:
-            print("✓ aria2c found - will use for faster downloads")
+            print("aria2c found - will use for faster downloads")
         else:
-            print("⚠ aria2c not found - using default downloader")
+            print("WARNING: aria2c not found - using default downloader")
     
     def _command_exists(self, command):
         """Check if a command exists"""
@@ -77,14 +77,14 @@ class VideoDownloader:
         
         return f"{domain_name}_{timestamp}"
     
-    def download(self, url, filename=None, quality="best"):
+    def download(self, url, filename=None, quality=None):
         """
         Download video from URL
         
         Args:
             url: Video URL to download
             filename: Optional custom filename (without extension)
-            quality: Video quality (best, 1080p, 720p, etc.)
+            quality: Video quality (optional - let yt-dlp choose best by default)
         
         Returns:
             Path to downloaded video file
@@ -97,7 +97,6 @@ class VideoDownloader:
         # Build yt-dlp command
         cmd = [
             self.yt_dlp_cmd,
-            "-f", quality,
             "-o", f"{output_path}.%(ext)s",
             "--no-playlist",  # Don't download playlists
             "--no-check-certificate",  # Skip certificate check for corp proxies
@@ -105,6 +104,10 @@ class VideoDownloader:
             "--fragment-retries", "3",
             "--concurrent-fragments", "4"
         ]
+        
+        # Add quality selection if specified
+        if quality:
+            cmd.extend(["-f", quality])
         
         # Add aria2c if available
         if self.aria2c_available:
@@ -136,16 +139,16 @@ class VideoDownloader:
             downloaded_files = list(self.output_dir.glob(f"{filename}.*"))
             if downloaded_files:
                 downloaded_file = downloaded_files[0]
-                print(f"✓ Downloaded successfully: {downloaded_file}")
+                print(f"Downloaded successfully: {downloaded_file}")
                 return downloaded_file
             else:
                 raise FileNotFoundError(f"Downloaded file not found: {filename}.*")
                 
         except subprocess.CalledProcessError as e:
-            print(f"✗ Download failed: {e}")
+            print(f"Download failed: {e}")
             raise
         except Exception as e:
-            print(f"✗ Error: {e}")
+            print(f"Error: {e}")
             raise
     
     def get_video_info(self, url):
@@ -206,24 +209,24 @@ class VideoDownloader:
                 if slack_webhook:
                     self._send_slack_notification(
                         slack_webhook,
-                        f"✓ Downloaded video {i}/{len(urls)}: {info['title'] if info else url}"
+                        f"Downloaded video {i}/{len(urls)}: {info['title'] if info else url}"
                     )
                 
             except Exception as e:
-                print(f"  ✗ Failed to download: {e}")
+                print(f"  Failed to download: {e}")
                 failed_downloads.append((url, str(e)))
                 
                 if slack_webhook:
                     self._send_slack_notification(
                         slack_webhook,
-                        f"✗ Failed to download video {i}/{len(urls)}: {url}\nError: {e}"
+                        f"Failed to download video {i}/{len(urls)}: {url}\nError: {e}"
                     )
         
         # Summary
         print(f"\n{'='*60}")
         print(f"Download Summary:")
-        print(f"  ✓ Successful: {len(downloaded_files)}/{len(urls)}")
-        print(f"  ✗ Failed: {len(failed_downloads)}/{len(urls)}")
+        print(f"  Successful: {len(downloaded_files)}/{len(urls)}")
+        print(f"  Failed: {len(failed_downloads)}/{len(urls)}")
         
         if failed_downloads:
             print(f"\nFailed downloads:")
@@ -290,10 +293,10 @@ def main():
             
             # Download
             downloaded_file = downloader.download(url, filename)
-            print(f"\n✓ Success! Downloaded to: {downloaded_file}")
+            print(f"\nSuccess! Downloaded to: {downloaded_file}")
             
         except Exception as e:
-            print(f"\n✗ Download failed: {e}")
+            print(f"\nDownload failed: {e}")
             sys.exit(1)
 
 

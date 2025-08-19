@@ -19,7 +19,7 @@ from pathlib import Path
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 # Slack webhook URL (passed as environment variable or argument)
-SLACK_WEBHOOK = os.environ.get('SLACK_WEBHOOK_URL', 'https://hooks.slack.com/services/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')
+SLACK_WEBHOOK = os.environ.get('SLACK_WEBHOOK_URL', None)
 
 class ComprehensiveVideoAnalyzer:
     def __init__(self, video_path, webhook_url=None):

@@ -348,7 +348,7 @@ def main():
     else:
         print("Usage: python analyze_and_notify.py <SLACK_WEBHOOK_URL> <VIDEO_PATH>")
         print("\nExample:")
-        print('  python analyze_and_notify.py "https://hooks.slack.com/services/..." "video.webm"')
+        print('  python analyze_and_notify.py "YOUR_WEBHOOK_URL" "video.webm"')
         sys.exit(1)
     
     # Create analyzer

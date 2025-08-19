@@ -158,11 +158,13 @@ def test_multiple_messages(webhook_url):
 
 
 if __name__ == "__main__":
-    # Your webhook URL
-    WEBHOOK_URL = "https://hooks.slack.com/services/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"
+    # Pass webhook URL as argument
+    if len(sys.argv) < 2:
+        print("Usage: python test_slack_response.py YOUR_WEBHOOK_URL")
+        print("\nThis script requires a Slack webhook URL as an argument.")
+        sys.exit(1)
     
-    if len(sys.argv) > 1:
-        WEBHOOK_URL = sys.argv[1]
+    WEBHOOK_URL = sys.argv[1]
     
     # Run tests
     print("\n🧪 TEST 1: Single Message Response Details")

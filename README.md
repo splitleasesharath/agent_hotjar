@@ -109,7 +109,7 @@ python video_downloader.py --batch urls.txt
 Set your Slack webhook URL as an environment variable:
 ```bash
 # Windows
-set SLACK_WEBHOOK_URL=https://hooks.slack.com/services/YOUR/WEBHOOK/URL
+set SLACK_WEBHOOK_URL=YOUR_WEBHOOK_URL_HERE
 
 # Or pass as argument
 python analyze_from_url.py "video.webm" "YOUR_WEBHOOK_URL"

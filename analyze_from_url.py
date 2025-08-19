@@ -14,13 +14,13 @@ from pathlib import Path
 from datetime import datetime
 import io
 
+# Set stdout to handle UTF-8 (commented out due to import issue)
+# sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+
 # Import our modules
 sys.path.insert(0, str(Path(__file__).parent))
 from video_downloader import VideoDownloader
 from auto_analyze_video import ComprehensiveVideoAnalyzer
-
-# Set stdout to handle UTF-8
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
 class URLVideoAnalyzer:
     def __init__(self, webhook_url=None):
@@ -41,14 +41,14 @@ class URLVideoAnalyzer:
             Boolean success status
         """
         print(f"\n{'='*60}")
-        print(f"🔗 VIDEO ANALYSIS FROM URL/PATH")
+        print(f"VIDEO ANALYSIS FROM URL/PATH")
         print(f"{'='*60}\n")
         
         # Determine if input is URL or local file
         is_url = url_or_path.startswith(('http://', 'https://', 'www.'))
         
         if is_url:
-            print(f"📥 Downloading video from URL...")
+            print(f"Downloading video from URL...")
             print(f"   URL: {url_or_path}")
             
             try:
@@ -61,26 +61,26 @@ class URLVideoAnalyzer:
                 
                 # Download video
                 video_path = self.downloader.download(url_or_path)
-                print(f"\n✓ Download complete: {video_path}")
+                print(f"\nDownload complete: {video_path}")
                 
                 # Send download notification to Slack
                 if self.webhook_url:
-                    self._notify_slack(f"📥 Downloaded video: {info['title'] if info else url_or_path}")
+                    self._notify_slack(f"Downloaded video: {info['title'] if info else url_or_path}")
                 
             except Exception as e:
-                print(f"\n❌ Download failed: {e}")
+                print(f"\nDownload failed: {e}")
                 if self.webhook_url:
-                    self._notify_slack(f"❌ Failed to download: {url_or_path}\nError: {e}")
+                    self._notify_slack(f"Failed to download: {url_or_path}\nError: {e}")
                 return False
         
         else:
             # Local file
             video_path = Path(url_or_path)
             if not video_path.exists():
-                print(f"❌ File not found: {video_path}")
+                print(f"File not found: {video_path}")
                 return False
             
-            print(f"📁 Using local file: {video_path}")
+            print(f"Using local file: {video_path}")
         
         # Now analyze the video
         print(f"\n{'='*60}")
@@ -98,9 +98,9 @@ class URLVideoAnalyzer:
             return success
             
         except Exception as e:
-            print(f"\n❌ Analysis failed: {e}")
+            print(f"\nAnalysis failed: {e}")
             if self.webhook_url:
-                self._notify_slack(f"❌ Analysis failed for {video_path.name}\nError: {e}")
+                self._notify_slack(f"Analysis failed for {video_path.name}\nError: {e}")
             return False
     
     def analyze_batch_urls(self, urls_file):
@@ -114,14 +114,14 @@ class URLVideoAnalyzer:
             Dictionary with results
         """
         if not os.path.exists(urls_file):
-            print(f"❌ URLs file not found: {urls_file}")
+            print(f"URLs file not found: {urls_file}")
             return None
         
         with open(urls_file, 'r') as f:
             urls = [line.strip() for line in f if line.strip() and not line.startswith('#')]
         
         print(f"\n{'='*60}")
-        print(f"📋 BATCH VIDEO ANALYSIS")
+        print(f"BATCH VIDEO ANALYSIS")
         print(f"{'='*60}")
         print(f"Found {len(urls)} URLs to process\n")
         
@@ -206,11 +206,11 @@ Progress: {current}/{total} ({progress_pct:.0f}%)
     def _print_batch_summary(self, results):
         """Print batch processing summary"""
         print(f"\n{'='*60}")
-        print(f"📊 BATCH ANALYSIS SUMMARY")
+        print(f"BATCH ANALYSIS SUMMARY")
         print(f"{'='*60}")
         print(f"Total Videos: {results['total']}")
         print(f"✅ Successful: {len(results['successful'])}")
-        print(f"❌ Failed: {len(results['failed'])}")
+        print(f"Failed: {len(results['failed'])}")
         print(f"Duration: {results['duration']}")
         
         if results['failed']:
