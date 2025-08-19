@@ -1,0 +1,97 @@
+VIDEO ANALYSIS TRANSCRIPT
+==========================
+Title: Effective Communication Strategies for Team Collaboration
+Duration: 54 minutes 23 seconds
+Format: WebM video (1920x900 resolution)
+
+CONTENT SUMMARY
+===============
+This appears to be a screen recording demonstration of the Split.lease website (https://www.split.lease/), a platform for finding short-term rental accommodations. The video shows a user navigating through various features of the website.
+
+VISUAL CONTENT BREAKDOWN BY TIMESTAMP
+======================================
+
+[0:00 - 0:30] - Initial Screen
+- Shows a simulation proposal form
+- Current user field (hidden with asterisks)
+- Message about page being open during test
+- Button showing "You need * Proposal Accepted to proceed"
+- Purple chat widget icon visible
+
+[4:00 - 5:00] - Split.lease Homepage Navigation
+- Website header with "Host" and "Guest" dropdown menus
+- "Sign In" button in top right
+- Navigation menu includes:
+  * For Hosts: List Property Now, How to List, Legal Section, Guarantees, Free House Manual
+  * For Guests: Explore Split Leases, Success Stories, Speak to an Agent, View FAQ
+  * Company: About Periodic Tenancy, About the Team, Careers at Split Lease, View Blog
+- "Emergency assistance" button highlighted in orange/red
+
+[15:00 - 16:00] - Property Listing Page
+- Shows "Ongoing Rentals for Repeat Stays"
+- Features NYC skyline image
+- Text: "Select which days you'd like to stay in NYC and only pay for the nights you need"
+- Days of week selector (S M T W T F S)
+- "Explore Rentals" button
+
+[30:00 - 31:00] - Customer Support Interface
+- Market Research Report popup/modal
+- Communication options displayed:
+  * Chat
+  * Email
+  * Call
+  * FAQ
+- Market Research section visible
+- Cursor/pointer highlighting various interface elements
+
+[45:00 - 46:00] - Guest Lease Management
+- Shows user account area (Guest dropdown menu active)
+- Username "Jeremiah" visible
+- Stays management interface:
+  * Week/Period/Status/Review columns
+  * Multiple stay entries showing "Not Started" status
+  * Date entries for August and September
+- "Show All Stays" link
+- Date Change section with "Request Changes" and "Flexibility Score" options
+- Request management fields (Requester, Request, Status, Action)
+
+[54:00 - 54:23] - Property Detail Page
+- Apartment listing: "Quiet & Furn Pied-A-Terre Available Mon-Thu Nights Only"
+- Location: Hamilton Heights, Manhattan
+- Private Room - Max 4 guests
+- Features multiple apartment photos showing:
+  * Living room with couch, coffee table, and TV
+  * Kitchen area
+  * Various room angles
+- Property amenities icons (Full Kitchen, Bathtub(s), Bedroom, Bed(s))
+- Pricing information: $***.*/night (exact price obscured)
+- Weekly Schedule selector
+- Days Selected indicator
+- Check-in/out day options (Monday through Thursday)
+- Reservation Span selector showing "0+ weeks"
+- "Create Proposal at $***.*/night" button (purple)
+- Chat support widget visible
+
+USER INTERACTION PATTERNS
+=========================
+Throughout the video, an orange cursor/pointer is visible showing the user's navigation path:
+- Hovering over menu items
+- Clicking through different sections
+- Highlighting key features
+- Demonstrating form interactions
+- Showing dropdown menu interactions
+
+KEY FEATURES DEMONSTRATED
+=========================
+1. Property search and filtering
+2. Guest account management
+3. Stay scheduling and management
+4. Communication tools (chat, email, phone, FAQ)
+5. Property detail viewing
+6. Reservation/proposal creation process
+7. Weekly schedule selection for short-term stays
+8. Flexibility options for date changes
+
+NOTE
+====
+This video appears to be a product demonstration or user testing session for the Split.lease platform, focusing on the guest experience for finding and booking short-term rental accommodations in NYC. The video contains no audible narration or audio content.

@@ -1,0 +1,75 @@
+# SECURITY - NEVER COMMIT THESE FILES
+*.env
+.env
+.env.*
+*.secret
+secrets.txt
+config.json
+settings.json
+
+# Webhook URLs and API Keys - CRITICAL
+webhook_config.txt
+slack_webhook.txt
+*webhook*.txt
+*api_key*.txt
+*token*.txt
+
+# Scripts that may contain hardcoded secrets
+send_to_slack_configured.py
+analyze_configured.py
+*_with_webhook.py
+*_with_key.py
+
+# Backup files that might contain secrets
+*.bak
+*.backup
+*~
+
+# Config files with sensitive data
+config/
+.config/
+private/
+credentials/
+
+# Video and analysis files
+*.webm
+*.mp4
+*.avi
+*.mov
+frames/
+audio_output.wav
+
+# Reports (optional - uncomment if you don't want reports in git)
+# *.md
+# *.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv
+pip-log.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# IMPORTANT SECURITY NOTES:
+# 1. NEVER hardcode webhook URLs in committed files
+# 2. Use environment variables or local config files for secrets
+# 3. Always pass webhook URL as command-line argument
+# 4. If you accidentally commit a webhook URL, immediately:
+#    - Regenerate the webhook in Slack
+#    - Remove the file from git history using git filter-branch
+#    - Force push to overwrite history
