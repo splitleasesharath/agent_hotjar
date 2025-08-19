@@ -1,0 +1,12 @@
+# Sample URLs File for Video Analysis
+# Add your Hotjar, Loom, or other video URLs here (one per line)
+# Lines starting with # are ignored
+
+# Example Loom URLs
+# https://www.loom.com/share/abc123def456
+# https://www.loom.com/share/789ghi012jkl
+
+# Example Hotjar URLs  
+# https://app.hotjar.com/site/123456/recordings/789012
+
+# Add your URLs below:
